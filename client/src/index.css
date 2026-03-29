@@ -1,0 +1,403 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  --primary: #bb5d5d;
+  --primary-foreground: #FFFFFF;
+  --sidebar-primary: #FF3333;
+  --sidebar-primary-foreground: #FFFFFF;
+  --chart-1: #e71616;
+  --chart-2: #0066FF;
+  --chart-3: #FF3333;
+  --chart-4: #0066FF;
+  --chart-5: #FF3333;
+  --radius: 0.65rem;
+  --background: #0F0F1E;
+  --foreground: #E0E0E0;
+  --card: #1A1A2E;
+  --card-foreground: #FFFFFF;
+  --popover: #1A1A2E;
+  --popover-foreground: #FFFFFF;
+  --secondary: #0066FF;
+  --secondary-foreground: #FFFFFF;
+  --muted: #404060;
+  --muted-foreground: #A0A0B0;
+  --accent: #FF3333;
+  --accent-foreground: #FFFFFF;
+  --destructive: #FF3333;
+  --destructive-foreground: #FFFFFF;
+  --border: #2A2A3E;
+  --input: #1A1A2E;
+  --ring: #FF3333;
+  --sidebar: #0F0F1E;
+  --sidebar-foreground: #E0E0E0;
+  --sidebar-accent: #FF3333;
+  --sidebar-accent-foreground: #FFFFFF;
+  --sidebar-border: #2A2A3E;
+  --sidebar-ring: #FF3333;
+}
+
+.dark {
+  --primary: #FF3333;
+  --primary-foreground: #FFFFFF;
+  --sidebar-primary: #FF3333;
+  --sidebar-primary-foreground: #FFFFFF;
+  --background: #0F0F1E;
+  --foreground: #E0E0E0;
+  --card: #1A1A2E;
+  --card-foreground: #FFFFFF;
+  --popover: #1A1A2E;
+  --popover-foreground: #FFFFFF;
+  --secondary: #0066FF;
+  --secondary-foreground: #FFFFFF;
+  --muted: #404060;
+  --muted-foreground: #A0A0B0;
+  --accent: #FF3333;
+  --accent-foreground: #FFFFFF;
+  --destructive: #FF3333;
+  --destructive-foreground: #FFFFFF;
+  --border: #2A2A3E;
+  --input: #1A1A2E;
+  --ring: #FF3333;
+  --chart-1: #FF3333;
+  --chart-2: #0066FF;
+  --chart-3: #FF3333;
+  --chart-4: #0066FF;
+  --chart-5: #FF3333;
+  --sidebar: #0F0F1E;
+  --sidebar-foreground: #E0E0E0;
+  --sidebar-accent: #FF3333;
+  --sidebar-accent-foreground: #FFFFFF;
+  --sidebar-border: #2A2A3E;
+  --sidebar-ring: #FF3333;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [type="button"]:not(:disabled),
+  [type="submit"]:not(:disabled),
+  [type="reset"]:not(:disabled),
+  a[href],
+  select:not(:disabled),
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled) {
+    @apply cursor-pointer;
+  }
+}
+
+@layer components {
+  /**
+   * Custom container utility that centers content and adds responsive padding.
+   *
+   * This overrides Tailwind's default container behavior to:
+   * - Auto-center content (mx-auto)
+   * - Add responsive horizontal padding
+   * - Set max-width for large screens
+   *
+   * Usage: <div className="container">...</div>
+   *
+   * For custom widths, use max-w-* utilities directly:
+   * <div className="max-w-6xl mx-auto px-4">...</div>
+   */
+  .container {
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1rem; /* 16px - mobile padding */
+    padding-right: 1rem;
+  }
+
+  .flex {
+    min-height: 0;
+    min-width: 0;
+  }
+
+  @media (min-width: 640px) {
+    .container {
+      padding-left: 1.5rem; /* 24px - tablet padding */
+      padding-right: 1.5rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .container {
+      padding-left: 2rem; /* 32px - desktop padding */
+      padding-right: 2rem;
+      max-width: 1280px; /* Standard content width */
+    }
+  }
+}
+
+/* RapidSite Studio - Dark Theme with Red Accents */
+/* Design Philosophy: Dynamic Energy with Dark Gradient Sophistication */
+/* Colors: Dark navy (#0F0F1E), Red (#FF3333), Blue (#0066FF), White (#FFFFFF) */
+/* Typography: Sora for headings (modern, geometric), Inter for body (readable) */
+
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: #0F0F1E;
+  color: #E0E0E0;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Sora', sans-serif;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Red accent for links and interactive elements */
+a {
+  color: #f0eaea;
+  transition: color 0.3s ease;
+}
+
+a:hover {
+  color: #FF6666;
+}
+
+/* Gradient dividers between sections */
+.gradient-divider {
+  background: linear-gradient(90deg, #FF3333 0%, #0066FF 50%, #FF3333 100%);
+  height: 2px;
+  opacity: 0.3;
+}
+
+/* Smooth animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes glowPulse {
+  0%, 100% {
+    box-shadow: 0 0 10px rgba(255, 51, 51, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(255, 51, 51, 0.6);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.6s ease-out;
+}
+
+.animate-slide-in-left {
+  animation: slideInLeft 0.6s ease-out;
+}
+
+.animate-slide-in-right {
+  animation: slideInRight 0.6s ease-out;
+}
+
+.animate-glow-pulse {
+  animation: glowPulse 2s ease-in-out infinite;
+}
+
+/* Curved sections with organic feel */
+.curve-top {
+  position: relative;
+  margin-top: -1px;
+}
+
+.curve-top::before {
+  content: '';
+  position: absolute;
+  top: -40px;
+  left: 0;
+  width: 100%;
+  height: 40px;
+  background: inherit;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 40%);
+}
+
+/* Red button styling */
+.btn-red {
+  background-color: #d38989;
+  color: #FFFFFF;
+  padding: 12px 24px;
+  border-radius: 6px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-red:hover {
+  background-color: #FF6666;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 16px rgba(255, 51, 51, 0.3);
+}
+
+.btn-red:active {
+  transform: translateY(0);
+}
+
+/* WhatsApp button styling */
+.btn-whatsapp {
+  background-color: #25D366;
+  color: #FFFFFF;
+  padding: 12px 24px;
+  border-radius: 6px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-whatsapp:hover {
+  background-color: #20BA5A;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 16px rgba(37, 211, 102, 0.3);
+}
+
+/* Floating WhatsApp button */
+.floating-whatsapp {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 60px;
+  height: 60px;
+  background-color: #25D366;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(37, 211, 102, 0.4);
+  transition: all 0.3s ease;
+  z-index: 999;
+}
+
+.floating-whatsapp:hover {
+  transform: scale(1.1);
+  box-shadow: 0 8px 20px rgba(37, 211, 102, 0.6);
+}
+
+.floating-whatsapp svg {
+  width: 32px;
+  height: 32px;
+  fill: white;
+}
+
+/* Sticky navbar styling */
+.sticky-navbar {
+  position: sticky;
+  top: 0;
+  background-color: rgba(15, 15, 30, 0.95);
+  backdrop-filter: blur(10px);
+  z-index: 100;
+  border-bottom: 1px solid rgba(255, 51, 51, 0.1);
+}
+
+/* Card with hover effect */
+.card-hover {
+  background-color: #1A1A2E;
+  border: 1px solid #2A2A3E;
+  border-radius: 8px;
+  padding: 24px;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.card-hover:hover {
+  transform: translateY(-4px);
+  border-color: #FF3333;
+  box-shadow: 0 12px 24px rgba(255, 51, 51, 0.15);
+}
+
+/* Section spacing */
+section {
+  padding: 60px 0;
+}
+
+@media (max-width: 768px) {
+  section {
+    padding: 40px 0;
+  }
+}
